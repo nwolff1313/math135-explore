@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math Lab 1.1 | Find Your Coordinates</title>
 <style>
-:root{color-scheme:light;--teal:#116d70;--dark:#153d43;--orange:#a94e0c;--pale:#e9f5f3;--paper:#fff;--ink:#23383e;--muted:#52666b;--line:#d5e2e1;--bg:#f5f9f8}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}main{max-width:1060px;margin:auto;padding:clamp(12px,3vw,30px)}header{display:flex;gap:15px;align-items:center;margin-bottom:18px}header .mark{width:55px;height:55px;background:var(--pale);color:var(--teal);border-radius:15px;display:grid;place-items:center;flex:none}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.035em;color:var(--dark)}h2{font-size:20px;line-height:1.3;color:var(--dark)}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:750;color:var(--teal);text-transform:uppercase;margin-bottom:3px}.tagline{color:var(--orange);font-size:14px;font-weight:650;margin-top:5px}.intro{margin:0 0 18px;color:var(--muted);max-width:70ch}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e3eeec;padding:5px;border-radius:12px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:white;color:var(--dark);font-weight:650;padding:10px 12px;min-height:44px}button:hover:not(:disabled){border-color:var(--teal);background:#f0f8f6}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b45610;outline-offset:3px}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}.tabs button{font-size:clamp(13px,2vw,16px);padding:8px 5px;border-color:transparent}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px)}.plothead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{font-size:12px;color:var(--teal);background:var(--pale);border-radius:999px;padding:4px 9px;font-weight:650}.graph{width:100%;height:auto;display:block;max-width:490px;margin:4px auto 0;touch-action:manipulation}.graph.plotting{cursor:crosshair}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);justify-content:center;margin-top:3px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:5px}.dash{display:inline-block;width:18px;border-top:2px dashed #a94e0c;vertical-align:middle;margin-right:5px}.gridline{stroke:#d7e4e3;stroke-width:1}.axis{stroke:#344d54;stroke-width:1.8}.tick{fill:#465e63;font-size:10px}.quad{fill:#4b6669;font-weight:650;font-size:13px}.guide{stroke:#b45b18;stroke-width:2.4;stroke-dasharray:6 4;fill:none;stroke-linecap:round}.point{fill:var(--teal);stroke:white;stroke-width:2.5}.pointring{fill:none;stroke:var(--teal);stroke-width:1.2}.pointlabel{font-weight:750;fill:var(--teal);font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.small{font-size:13px;color:var(--muted)}.task{margin:10px 0 12px}.pair{display:flex;align-items:center;gap:8px;justify-content:center;background:var(--pale);border-radius:12px;padding:12px 8px;margin:10px 0;font-size:clamp(25px,4vw,35px);font-weight:750;color:var(--dark);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.xval{color:var(--teal)}.yval{color:var(--orange)}.inputrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.inputrow label{display:block;font-size:14px;font-weight:700}.inputrow input{width:100%;min-height:44px;border:1px solid #a9c0bd;border-radius:8px;padding:8px;color:var(--dark);background:white;margin-top:5px;text-align:center;font-size:18px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.primary:hover:not(:disabled){background:#09595c;color:#fff}.feedback{padding:12px;background:#f3f7f6;border:1px solid var(--line);border-radius:10px;margin-top:14px;min-height:64px;font-size:14px}.feedback.good{background:#e9f5ef;border-color:#8ab9a6;color:#205d46}.feedback.retry{background:#fff6e9;border-color:#e3bc8a;color:#79400e}.movement{border-left:3px solid var(--teal);padding:3px 0 3px 12px;margin:14px 0;font-size:15px}.movement p+p{margin-top:4px}.progress{height:6px;background:#e4eeed;border-radius:8px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--teal);transition:width .2s}.progress-text{font-size:13px;font-weight:650;color:var(--muted);display:flex;justify-content:space-between;gap:8px}details{margin-top:13px;color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:650;color:var(--teal);padding:5px 0}details p{margin-top:5px}.foot{margin-top:13px;display:flex;gap:8px;align-items:start;color:var(--muted);font-size:13px}.foot strong{color:var(--teal)}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}.graph{max-width:410px}.panel{padding:13px}.intro{font-size:14px}.tabs{margin-bottom:10px}.layout{gap:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:360px){main{padding:8px}header .mark{display:none}}
+:root{color-scheme:light;--teal:#116d70;--dark:#153d43;--orange:#a94e0c;--pale:#e9f5f3;--paper:#fff;--ink:#23383e;--muted:#52666b;--line:#d5e2e1;--control:#647b78;--grid:#7b8b89;--bg:#f5f9f8}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.5}main{max-width:1060px;margin:auto;padding:clamp(12px,3vw,30px)}header{display:flex;gap:15px;align-items:center;margin-bottom:18px}header .mark{width:55px;height:55px;background:var(--pale);color:var(--teal);border-radius:15px;display:grid;place-items:center;flex:none}h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.125rem);line-height:1.15;letter-spacing:-.035em;color:var(--dark)}h2{font-size:1.25rem;line-height:1.3;color:var(--dark)}.eyebrow{font-size:0.75rem;letter-spacing:.12em;font-weight:750;color:var(--teal);text-transform:uppercase;margin-bottom:3px}.tagline{color:var(--orange);font-size:0.875rem;font-weight:650;margin-top:5px}.intro{margin:0 0 18px;color:var(--muted);max-width:70ch}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e3eeec;padding:5px;border-radius:12px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control);border-radius:9px;background:white;color:var(--dark);font-weight:650;padding:10px 12px;min-height:44px}button:hover:not(:disabled){border-color:var(--teal);background:#f0f8f6}button:focus-visible,input:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #b45610;outline-offset:3px}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}.tabs button{font-size:clamp(.875rem,2vw,1rem);padding:8px 5px;min-width:0;overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px)}.plothead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{font-size:0.75rem;color:var(--teal);background:var(--pale);border-radius:999px;padding:4px 9px;font-weight:650}.graph{width:100%;height:auto;display:block;max-width:490px;margin:4px auto 0;touch-action:manipulation}.graph.plotting{cursor:crosshair}.legend{font-size:0.8125rem;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);justify-content:center;margin-top:3px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:5px}.dash{display:inline-block;width:18px;border-top:2px dashed #a94e0c;vertical-align:middle;margin-right:5px}.gridline{stroke:var(--grid);stroke-width:1}.axis{stroke:#344d54;stroke-width:1.8}.tick{fill:#344d54;font-size:11px;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round}.quad{fill:#344d54;font-weight:750;font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3px}.guide{stroke:#b45b18;stroke-width:2.4;stroke-dasharray:6 4;fill:none;stroke-linecap:round}.point{fill:var(--teal);stroke:white;stroke-width:2.5}.pointring{fill:none;stroke:var(--teal);stroke-width:1.2}.pointlabel{font-weight:750;fill:var(--teal);font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.small{font-size:0.8125rem;color:var(--muted)}.task{margin:10px 0 12px}.pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;background:var(--pale);border-radius:12px;padding:12px 8px;margin:10px 0;font-size:clamp(1.5625rem,4vw,2.1875rem);font-weight:750;color:var(--dark);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.xval{color:var(--teal)}.yval{color:var(--orange)}.inputrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.inputrow label{display:block;font-size:0.875rem;font-weight:700}.inputrow input{width:100%;min-height:44px;border:1px solid var(--control);border-radius:8px;padding:8px;color:var(--dark);background:white;margin-top:5px;text-align:center;font-size:1.125rem}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.primary:hover:not(:disabled){background:#09595c;color:#fff}.feedback{padding:12px;background:#f3f7f6;border:1px solid var(--line);border-radius:10px;margin-top:14px;min-height:64px;font-size:0.875rem}.feedback.good{background:#e9f5ef;border-color:#8ab9a6;color:#205d46}.feedback.retry{background:#fff6e9;border-color:#e3bc8a;color:#79400e}.movement{border-left:3px solid var(--teal);padding:3px 0 3px 12px;margin:14px 0;font-size:0.9375rem}.movement p+p{margin-top:4px}.progress{height:6px;background:#e4eeed;border-radius:8px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--teal);transition:width .2s}.progress-text{font-size:0.8125rem;font-weight:650;color:var(--muted);display:flex;justify-content:space-between;gap:8px}details{margin-top:13px;color:var(--muted);font-size:0.8125rem}summary{cursor:pointer;font-weight:650;color:var(--teal);padding:10px 0;min-height:44px}details p{margin-top:5px}.foot{margin-top:13px;display:flex;gap:8px;align-items:start;color:var(--muted);font-size:0.8125rem}.foot strong{color:var(--teal)}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}.graph{max-width:410px}.panel{padding:13px}.intro{font-size:0.875rem}.tabs{margin-bottom:10px}.layout{gap:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:360px){main{padding:8px}header .mark{display:none}}
+
+/* Accessibility refinements: WCAG contrast, focus, zoom and nonvisual controls. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.grid-border{stroke:var(--grid)}
+fieldset{border:0;margin:10px 0 0;padding:0;min-width:0}
+legend{font-size:.875rem;font-weight:700;margin-bottom:6px}
+.move-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.move-buttons button{padding:7px 3px;font-size:.875rem;white-space:normal}
+.inputrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inputrow input[aria-invalid="true"]{outline:2px solid var(--orange);outline-offset:1px}
+.input-help{margin-top:4px;font-size:.875rem;color:var(--muted)}
+#alternative{border:1px solid var(--control);border-radius:9px;padding:0 10px;margin:10px 0}
+#alternative p{padding-bottom:10px;font-size:.95rem;color:var(--ink)}
+#pair-role{font-size:.875rem;font-weight:700;color:var(--muted);margin:12px 0 -4px}
+#activity-title:focus{outline:3px solid #b45610;outline-offset:3px;border-radius:3px}
+.progress{outline:1px solid var(--control)}
+@media(max-width:360px){.move-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:1fr}.tabs button{min-height:44px}}
+@media(forced-colors:active){.gridline,.grid-border{stroke:GrayText}.axis{stroke:CanvasText}.tick,.quad,.pointlabel{fill:CanvasText;stroke:Canvas}.guide{stroke:Highlight}.point{fill:Highlight;stroke:Canvas}.pointring{stroke:CanvasText}.graph rect{fill:Canvas}.tabs button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}.feedback.good,.feedback.retry{border:2px solid CanvasText}button:focus-visible,input:focus-visible,summary:focus-visible,#activity-title:focus{outline:3px solid Highlight}}
 </style>
 </head>
 <body><main>
@@ -13,14 +31,20 @@
 <p class="intro">An ordered pair tells us where a point lives on the coordinate plane. Explore the four quadrants, then practice plotting and reading points at your own pace.</p>
 <nav class="tabs" aria-label="Choose an activity"><button type="button" data-mode="explore" aria-pressed="true">1 · Explore</button><button type="button" data-mode="plot" aria-pressed="false">2 · Plot a point</button><button type="button" data-mode="read" aria-pressed="false">3 · Read a point</button></nav>
 <div class="layout"><section class="panel" aria-labelledby="graph-title"><div class="plothead"><h2 id="graph-title">Coordinate plane</h2><span class="pill" id="graph-pill">Click or tap a point</span></div>
-<svg id="graph" class="graph plotting" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">Coordinate plane from negative six to positive six on each axis</title><desc id="svg-desc">Point at (3, 2), in Quadrant I.</desc><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#344d54"/></marker></defs><rect x="30" y="30" width="360" height="360" rx="3" fill="#fff" stroke="#d7e4e3"/><g id="grid"></g><g class="quad" text-anchor="middle" aria-hidden="true"><text x="365" y="47">I</text><text x="55" y="47">II</text><text x="55" y="380">III</text><text x="365" y="380">IV</text></g><g id="axes"></g><g id="guides"></g><g id="point"></g></svg>
+<svg id="graph" class="graph plotting" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-title" aria-describedby="svg-desc"><title id="svg-title">Coordinate plane from negative six to positive six on each axis</title><desc id="svg-desc">Point at (3, 2), in Quadrant I.</desc><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#344d54"/></marker></defs><rect x="30" y="30" width="360" height="360" rx="3" fill="#fff" class="grid-border"/><g id="grid"></g><g class="quad" text-anchor="middle" aria-hidden="true"><text x="365" y="47">I</text><text x="55" y="47">II</text><text x="55" y="380">III</text><text x="365" y="380">IV</text></g><g id="axes"></g><g id="guides"></g><g id="point"></g></svg>
 <div class="legend"><span><i class="dot"></i><span id="legend-label">Your point</span></span><span id="legend-guide"><i class="dash"></i>Horizontal &amp; vertical movement</span></div><p class="small" id="graph-help" style="text-align:center;margin-top:8px">Select any grid intersection, or use the x- and y-coordinate fields.</p></section>
-<section class="panel" aria-labelledby="activity-title"><div id="progress-wrap" hidden><div class="progress-text"><span id="progress-label">Challenge 1 of 7</span><span id="progress-count">0 completed</span></div><div class="progress" aria-hidden="true"><span id="progress-fill" style="width:0%"></span></div></div><h2 id="activity-title">Explore the plane</h2><p class="task" id="task">Click or tap anywhere on the grid. Notice how the ordered pair and the location change.</p>
-<div id="pair" class="pair" aria-label="Selected point"><span>(</span><span id="pair-x" class="xval">3</span><span>,</span><span id="pair-y" class="yval">2</span><span>)</span></div>
+<section class="panel" aria-labelledby="activity-title"><div id="progress-wrap" hidden><div class="progress-text"><span id="progress-label">Challenge 1 of 7</span><span id="progress-count">0 completed</span></div><div class="progress" aria-hidden="true"><span id="progress-fill" style="width:0%"></span></div></div><h2 id="activity-title" tabindex="-1" aria-describedby="task">Explore the plane</h2><p class="task" id="task">Click or tap anywhere on the grid. Notice how the ordered pair and the location change.</p>
+<p id="pair-role">Selected point</p><div id="pair" class="pair" aria-hidden="true"><span>(</span><span id="pair-x" class="xval">3</span><span>,</span><span id="pair-y" class="yval">2</span><span>)</span></div>
 <div id="movement" class="movement"><p id="move-x"></p><p id="move-y"></p><p><strong id="location"></strong></p></div>
-<form id="form" novalidate><div id="inputrow" class="inputrow"><label for="xinput"><span class="xval">x-coordinate</span><input id="xinput" type="number" inputmode="numeric" min="-6" max="6" step="1" value="3"></label><label for="yinput"><span class="yval">y-coordinate</span><input id="yinput" type="number" inputmode="numeric" min="-6" max="6" step="1" value="2"></label></div>
+
+<details id="alternative" hidden><summary>Read a text description of the point</summary><p id="alt-text"></p></details>
+<form id="form" novalidate aria-labelledby="activity-title">
+<fieldset id="move-controls"><legend>Move the point one grid unit</legend><div class="move-buttons">
+<button type="button" data-dx="-1" data-dy="0" aria-label="Move left one unit">← Left</button><button type="button" data-dx="1" data-dy="0" aria-label="Move right one unit">Right →</button><button type="button" data-dx="0" data-dy="1" aria-label="Move up one unit">↑ Up</button><button type="button" data-dx="0" data-dy="-1" aria-label="Move down one unit">↓ Down</button></div></fieldset>
+<p class="input-help" id="input-help">Enter whole numbers from −6 to 6. Use a minus sign for negative values.</p>
+<div id="inputrow" class="inputrow"><label for="xinput"><span class="xval">x-coordinate</span><input id="xinput" type="text" inputmode="text" required autocomplete="off" spellcheck="false" aria-describedby="input-help" value="3"></label><label for="yinput"><span class="yval">y-coordinate</span><input id="yinput" type="text" inputmode="text" required autocomplete="off" spellcheck="false" aria-describedby="input-help" value="2"></label></div>
 <div class="controls"><button type="submit" id="check" class="primary" hidden>Check my answer</button><button type="button" id="next" class="primary" hidden>Next challenge →</button><button type="button" id="hint" hidden>Show hint</button><button type="button" id="reset">Reset point</button></div></form>
-<div id="feedback" class="feedback" role="status" aria-live="polite">Try moving a point into each quadrant. What happens when either coordinate is zero?</div><details id="alternative" hidden><summary>Text alternative to the graph</summary><p id="alt-text"></p></details></section></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true">Try moving a point into each quadrant. What happens when either coordinate is zero?</div></section></div>
 <p class="foot"><span aria-hidden="true">✳</span><span><strong>This is for practice, not a grade.</strong> Make mistakes, try again, and notice patterns. Your work stays in this browser session; no answers or personal information are collected.</span></p>
 <noscript><p>This activity needs JavaScript to run. Please open the original HTML file in a browser with JavaScript enabled, or ask your instructor for an alternative.</p></noscript>
 </main>
@@ -38,29 +62,189 @@ for(let i=MIN;i<=MAX;i++){if(i===0)continue;add($('axes'),'text',{x:X(i),y:O+14,
 add($('axes'),'text',{x:O-7,y:O+14,class:'tick','text-anchor':'end'},'0');add($('axes'),'text',{x:410,y:O-8,'text-anchor':'end',fill:'#344d54','font-size':15,'font-weight':700},'x');add($('axes'),'text',{x:O+10,y:15,fill:'#344d54','font-size':15,'font-weight':700},'y');
 function loc([x,y]){if(x===0&&y===0)return 'Origin';if(x===0)return 'On the y-axis';if(y===0)return 'On the x-axis';return 'Quadrant '+(x>0?(y>0?'I':'IV'):(y>0?'II':'III'));}
 function direction(n,pos,neg){return n===0?'Stay at 0.':`Move ${Math.abs(n)} unit${Math.abs(n)===1?'':'s'} ${n>0?pos:neg}.`;}
-function describe(p){return `From the origin, ${direction(p[0],'right','left').toLowerCase()} Then, ${direction(p[1],'up','down').toLowerCase()} ${loc(p)}.`;}
-const target=()=> (mode==='plot'?plotPoints:readPoints)[index];
-function draw(){const g=$('guides'),p=$('point');g.replaceChildren();p.replaceChildren();let visible=mode!=='plot'||hasSelection;let shown=mode==='read'?target():point;let guide=visible&&(mode!=='read'||hintShown||solved);let label=visible&&(mode!=='read'||solved);if(visible){const [x,y]=shown; if(guide){add(g,'path',{d:`M${O} ${O} H${X(x)} V${Y(y)}`,class:'guide'});if(x!==0)add(g,'circle',{cx:X(x),cy:O,r:3,fill:'#a94e0c'});}add(p,'circle',{cx:X(x),cy:Y(y),r:9,class:'pointring'});add(p,'circle',{cx:X(x),cy:Y(y),r:6,class:'point'});if(label){let left=x>=4;let tx=X(x)+(left?-12:12),ty=Y(y)+(y>=5?18:-12);add(p,'text',{x:tx,y:ty,'text-anchor':left?'end':'start',class:'pointlabel'},pair(shown));}}
-$('legend-guide').hidden=!guide;$('svg-desc').textContent=mode==='read'&&!solved?'A marked point. Use the text alternative for a description of its position.':visible?`Point at ${pair(shown)}. ${loc(shown)}.`:'Coordinate plane with no selected point.';graph.classList.toggle('plotting',mode!=='read'&&!solved&&!finished);
+function describe([x,y]){
+ const units=n=>Math.abs(n)+' grid unit'+(Math.abs(n)===1?'':'s');
+ const horizontal=x===0?'on the vertical (y) axis':units(x)+' '+(x<0?'left':'right')+' of the vertical (y) axis';
+ const vertical=y===0?'on the horizontal (x) axis':units(y)+' '+(y<0?'below':'above')+' the horizontal (x) axis';
+ return 'The marked point is '+horizontal+' and '+vertical+'.';
 }
-function showFeedback(text,kind=''){$('feedback').className='feedback'+(kind?' '+kind:'');$('feedback').textContent=text;}
-function setFields(p){$('xinput').value=p?p[0]:'';$('yinput').value=p?p[1]:'';}
-function values(){const x=$('xinput').valueAsNumber,y=$('yinput').valueAsNumber;return Number.isInteger(x)&&Number.isInteger(y)&&x>=MIN&&x<=MAX&&y>=MIN&&y<=MAX?[x,y]:null;}
-function showPair(p){$('pair-x').textContent=p?fmt(p[0]):'?';$('pair-y').textContent=p?fmt(p[1]):'?';}
-function showMovement(p){$('move-x').textContent='1. x: '+direction(p[0],'right','left');$('move-y').textContent='2. y: '+direction(p[1],'up','down');$('location').textContent=loc(p);}
-function updateProgress(){let n=index+(solved?1:0);$('progress-label').textContent=finished?'Round complete':`Challenge ${index+1} of 7`;$('progress-count').textContent=`${n} completed`;$('progress-fill').style.width=(n/7*100)+'%';}
-function configure(){solved=false;finished=false;hintShown=false;hasSelection=mode==='explore';$('progress-wrap').hidden=mode==='explore';$('activity-title').style.marginTop=mode==='explore'?'0':'14px';$('check').hidden=mode==='explore';$('next').hidden=true;$('hint').hidden=mode==='explore';$('reset').textContent=mode==='explore'?'Reset point':'Restart round';$('check').disabled=false;$('hint').disabled=false;$('xinput').disabled=false;$('yinput').disabled=false;$('alternative').hidden=mode!=='read';$('alternative').open=false;$('movement').hidden=mode!=='explore';$('pair').hidden=false;$('inputrow').hidden=false;
-if(mode==='explore'){point=[3,2];$('activity-title').textContent='Explore the plane';$('task').textContent='Click or tap anywhere on the grid. Notice how the ordered pair and the location change.';$('graph-pill').textContent='Click or tap a point';$('graph-help').textContent='Select any grid intersection, or use the x- and y-coordinate fields.';$('legend-label').textContent='Your point';setFields(point);showPair(point);showMovement(point);showFeedback('Try moving a point into each quadrant. What happens when either coordinate is zero?');}
-else if(mode==='plot'){point=[0,0];$('activity-title').textContent='Plot the ordered pair';$('task').textContent='Start at the origin. Plot the point below by clicking the grid or entering its coordinates. Then check your answer.';$('graph-pill').textContent='Your turn';$('graph-help').textContent='Click or tap a grid intersection, or enter the coordinates in the fields.';$('legend-label').textContent='Your point';showPair(target());setFields(null);showFeedback('Remember: x comes first, then y.');}
-else { $('activity-title').textContent='Read the coordinates';$('task').textContent='Look at the teal point. Enter its x- and y-coordinates, in that order.';$('graph-pill').textContent='Find the ordered pair';$('graph-help').textContent='Read the horizontal position first, then the vertical position.';$('legend-label').textContent='Mystery point';showPair(null);setFields(null);$('alt-text').textContent=describe(target());showFeedback('Trace the point to the horizontal and vertical axes.');}
-updateProgress();draw();}
-function choose(p){point=p;hasSelection=true;setFields(p);if(mode==='explore'){showPair(p);showMovement(p);}else showFeedback('Point selected. Check your answer when you are ready.');draw();}
-for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{mode=b.dataset.mode;index=0;for(const t of document.querySelectorAll('[data-mode]'))t.setAttribute('aria-pressed',String(t===b));configure();});
- graph.addEventListener('click',e=>{if(mode==='read'||solved||finished)return;const matrix=graph.getScreenCTM();if(!matrix)return;let p=graph.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(matrix.inverse());if(p.x<23||p.x>397||p.y<23||p.y>397)return;choose([Math.max(MIN,Math.min(MAX,Math.round((p.x-O)/S))),Math.max(MIN,Math.min(MAX,Math.round((O-p.y)/S)))]);});
-for(const input of [$('xinput'),$('yinput')])input.addEventListener('input',()=>{if(solved||finished)return;const p=values();if(mode==='read'){showPair([$('xinput').value===''?'?':$('xinput').value,$('yinput').value===''?'?':$('yinput').value]);return;}if(p){point=p;hasSelection=true;if(mode==='explore'){showPair(p);showMovement(p);}else showFeedback('Point selected. Check your answer when you are ready.');draw();}else if(mode==='plot'){hasSelection=false;draw();}});
-$('form').addEventListener('submit',e=>{e.preventDefault();if(solved||finished)return;let p=values();if(!p){showFeedback('Enter two whole numbers from −6 to 6, or select a grid point in Explore or Plot mode.','retry');return;}if(mode==='explore'){choose(p);return;}const t=target();if(p[0]===t[0]&&p[1]===t[1]){solved=true;point=p;hasSelection=true;showPair(t);showMovement(t);$('movement').hidden=false;$('check').hidden=true;$('next').hidden=false;$('next').textContent=index===6?'Finish round ✓':'Next challenge →';$('hint').disabled=true;$('xinput').disabled=true;$('yinput').disabled=true;showFeedback(`Exactly! ${pair(t)} is ${loc(t)==='Origin'?'at the origin':loc(t).toLowerCase().startsWith('on')?loc(t).toLowerCase():'in '+loc(t)}. ${direction(t[0],'right','left')} ${direction(t[1],'up','down')}`,'good');updateProgress();draw();$('next').focus();}else{let msg;if(p[0]===t[1]&&p[1]===t[0]&&t[0]!==t[1])msg='It looks like you switched x and y. The first coordinate is horizontal; the second is vertical.';else if(p[0]===t[0])msg='Your x-coordinate is correct! Look again at the vertical position (y).';else if(p[1]===t[1])msg='Your y-coordinate is correct! Look again at the horizontal position (x).';else msg='Not quite. Check the direction and distance from the origin along each axis.';showFeedback(msg,'retry');}});
-$('hint').addEventListener('click',()=>{hintShown=true;if(mode==='plot'){let t=target();showFeedback('Start at (0, 0). '+direction(t[0],'right','left')+' Then '+direction(t[1],'up','down').toLowerCase(),'');}else{draw();showFeedback('The dashed path shows how to travel from the origin to the point. Count the grid units.');}});
-$('next').addEventListener('click',()=>{if(!solved)return;if(index<6){index++;configure();$('xinput').focus();}else{finished=true;updateProgress();$('activity-title').textContent='Round complete!';$('task').textContent=mode==='plot'?'You plotted points in all four quadrants, on both axes, and at the origin. Try reading points next.':'You read points in all four quadrants, on both axes, and at the origin. Try exploring again or replay the round.';$('next').hidden=true;showFeedback('Nice work! You completed all seven challenges. Try another mode or restart the round.','good');$('reset').focus();}});
-$('reset').addEventListener('click',()=>{index=0;configure();});configure();
+const target=()=> (mode==='plot'?plotPoints:readPoints)[index];
+const locationPhrase=p=>loc(p)==='Origin'?'at the origin':loc(p).startsWith('On')?loc(p).toLowerCase():'in '+loc(p);
+const selectionMessage=p=>'Point '+pair(p)+', '+locationPhrase(p)+'.';
+function draw(){
+ const g=$('guides'),p=$('point');g.replaceChildren();p.replaceChildren();
+ const visible=mode!=='plot'||hasSelection,shown=mode==='read'?target():point;
+ const guide=visible&&(mode!=='read'||hintShown||solved),label=visible&&(mode!=='read'||solved);
+ if(visible){
+  const [x,y]=shown;
+  if(guide){
+   add(g,'path',{d:`M${O} ${O} H${X(x)} V${Y(y)}`,class:'guide'});
+   if(x!==0)add(g,'circle',{cx:X(x),cy:O,r:3,fill:'#a94e0c'});
+  }
+  add(p,'circle',{cx:X(x),cy:Y(y),r:9,class:'pointring'});
+  add(p,'circle',{cx:X(x),cy:Y(y),r:6,class:'point'});
+  if(label){
+   const left=x>=4,tx=X(x)+(left?-12:12),ty=Y(y)+(y>=5?18:-12);
+   add(p,'text',{x:tx,y:ty,'text-anchor':left?'end':'start',class:'pointlabel'},pair(shown));
+  }
+ }
+ $('legend-guide').hidden=!guide;
+ $('svg-desc').textContent=mode==='read'&&!solved?describe(shown):visible?selectionMessage(shown):'Coordinate plane with no selected point. Use the movement buttons or coordinate fields to choose a point.';
+ graph.classList.toggle('plotting',mode!=='read'&&!solved&&!finished);
+}
+function showFeedback(message,kind=''){
+ const el=$('feedback');el.className='feedback'+(kind?' '+kind:'');
+ el.textContent=message;
+}
+function clearErrors(){for(const f of [$('xinput'),$('yinput')])f.removeAttribute('aria-invalid');}
+function setFields(p){$('xinput').value=p?p[0]:'';$('yinput').value=p?p[1]:'';clearErrors();}
+function parseField(field){
+ const val=field.value.trim().replace(/−/g,'-');
+ if(!/^[+-]?\d+$/.test(val))return null;
+ const n=Number(val);
+ return Number.isInteger(n)&&n>=MIN&&n<=MAX?n:null;
+}
+function values(){
+ const x=parseField($('xinput')),y=parseField($('yinput'));
+ return x!==null&&y!==null?[x,y]:null;
+}
+function showPair(p){
+ $('pair-x').textContent=p?fmt(p[0]):'?';
+ $('pair-y').textContent=p?fmt(p[1]):'?';
+}
+function showMovement(p){
+ $('move-x').textContent='1. x: '+direction(p[0],'right','left');
+ $('move-y').textContent='2. y: '+direction(p[1],'up','down');
+ $('location').textContent=loc(p);
+}
+function updateProgress(){
+ const n=index+(solved?1:0);
+ $('progress-label').textContent=finished?'Round complete':`Challenge ${index+1} of 7`;
+ $('progress-count').textContent=`${n} completed`;
+ $('progress-fill').style.width=(n/7*100)+'%';
+}
+function configure(){
+ solved=false;finished=false;hintShown=false;hasSelection=mode==='explore';
+ $('progress-wrap').hidden=mode==='explore';
+ $('activity-title').style.marginTop=mode==='explore'?'0':'14px';
+ $('check').hidden=false;$('check').textContent=mode==='explore'?'Update point':'Check my answer';
+ $('next').hidden=true;$('hint').hidden=mode==='explore';
+ $('reset').textContent=mode==='explore'?'Reset point':'Restart round';
+ $('check').disabled=false;$('hint').disabled=false;$('xinput').disabled=false;$('yinput').disabled=false;
+ $('alternative').hidden=mode!=='read';$('alternative').open=false;
+ $('movement').hidden=mode!=='explore';$('move-controls').hidden=mode==='read';
+ $('pair').hidden=false;$('pair-role').hidden=false;$('inputrow').hidden=false;
+ $('pair-role').textContent=mode==='plot'?'Target point':mode==='read'?'Your answer':'Selected point';
+ if(mode==='explore'){
+  point=[3,2];$('activity-title').textContent='Explore the plane';
+  $('task').textContent='Choose a point using the grid, movement buttons, or coordinate fields. Notice how its ordered pair and location change.';
+  $('graph-pill').textContent='Choose a point';$('graph-help').textContent='Select a grid intersection, move one unit at a time, or enter coordinates.';
+  $('legend-label').textContent='Your point';
+  setFields(point);showPair(point);showMovement(point);
+  showFeedback(selectionMessage(point)+' Try moving into each quadrant. What happens if either coordinate is zero?');
+ }else if(mode==='plot'){
+  point=[0,0];$('activity-title').textContent='Plot the ordered pair';
+  $('task').textContent='Challenge '+(index+1)+' of 7. Plot '+pair(target())+'. Start at the origin and move one unit at a time, click the grid, or enter coordinates. Then check your answer.';
+  $('graph-pill').textContent='Your turn';$('graph-help').textContent='Click a grid intersection, use the movement buttons, or enter coordinates.';
+  $('legend-label').textContent='Your point';showPair(target());setFields(null);
+  showFeedback('Target '+pair(target())+'. Remember: x comes first, then y.');
+ }else{
+  $('activity-title').textContent='Read the coordinates';
+  $('task').textContent='Challenge '+(index+1)+' of 7. Identify the marked point using the graph or its text description. Enter x first, then y.';
+  $('graph-pill').textContent='Find the ordered pair';$('graph-help').textContent='Read the horizontal position first, then the vertical position.';
+  $('legend-label').textContent='Mystery point';showPair(null);setFields(null);
+  $('alt-text').textContent=describe(target());
+  showFeedback('Read the horizontal and vertical distances from the axes.');
+ }
+ updateProgress();draw();
+}
+function choose(p,updateFields=true){
+ point=p;hasSelection=true;
+ if(updateFields)setFields(p);
+ if(mode==='explore'){
+  showPair(p);showMovement(p);showFeedback(selectionMessage(p));
+ }else{
+  showFeedback(selectionMessage(p)+' Check your answer when you are ready.');
+ }
+ draw();
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{
+ mode=b.dataset.mode;index=0;
+ for(const t of document.querySelectorAll('[data-mode]'))t.setAttribute('aria-pressed',String(t===b));
+ configure();$('activity-title').focus();
+});
+for(const b of document.querySelectorAll('[data-dx]'))b.addEventListener('click',()=>{
+ if(mode==='read'||solved||finished)return;
+ const base=hasSelection?point:[0,0],next=[base[0]+Number(b.dataset.dx),base[1]+Number(b.dataset.dy)];
+ if(next.some(v=>v<MIN||v>MAX)){showFeedback('Edge of the grid reached. '+selectionMessage(base));return;}
+ choose(next);
+});
+graph.addEventListener('click',e=>{
+ if(mode==='read'||solved||finished)return;
+ const matrix=graph.getScreenCTM();if(!matrix)return;
+ let p=graph.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(matrix.inverse());
+ if(p.x<23||p.x>397||p.y<23||p.y>397)return;
+ choose([Math.max(MIN,Math.min(MAX,Math.round((p.x-O)/S))),Math.max(MIN,Math.min(MAX,Math.round((O-p.y)/S)))]);
+});
+for(const input of [$('xinput'),$('yinput')])input.addEventListener('input',()=>{
+ if(solved||finished)return;
+ input.removeAttribute('aria-invalid');
+ const p=values();
+ if(mode==='read'){
+  showPair([parseField($('xinput'))??'?',parseField($('yinput'))??'?']);return;
+ }
+ if(p){choose(p,false);}
+ else if(mode==='plot'){hasSelection=false;draw();}
+});
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();if(solved||finished)return;
+ const p=values();
+ if(!p){
+  const invalid=[$('xinput'),$('yinput')].filter(field=>parseField(field)===null);
+  invalid.forEach(field=>field.setAttribute('aria-invalid','true'));
+  showFeedback('Enter a whole number from −6 to 6 for each coordinate. '+(invalid.length===2?'Both coordinates need attention.':invalid[0].id==='xinput'?'Check the x-coordinate.':'Check the y-coordinate.'),'retry');
+  invalid[0].focus();return;
+ }
+ clearErrors();
+ if(mode==='explore'){choose(p);return;}
+ const t=target();
+ if(p[0]===t[0]&&p[1]===t[1]){
+  solved=true;point=p;hasSelection=true;showPair(t);showMovement(t);
+  $('pair-role').textContent='Correct answer';$('movement').hidden=false;$('move-controls').hidden=true;
+  $('check').hidden=true;$('next').hidden=false;$('next').textContent=index===6?'Finish round':'Next challenge';
+  $('hint').disabled=true;$('xinput').disabled=true;$('yinput').disabled=true;
+  showFeedback('Exactly! '+selectionMessage(t)+' '+direction(t[0],'right','left')+' '+direction(t[1],'up','down')+' Challenge '+(index+1)+' of 7 completed.','good');
+  updateProgress();draw();$('next').focus();
+ }else{
+  let msg;
+  if(p[0]===t[1]&&p[1]===t[0]&&t[0]!==t[1])msg='It looks like you switched x and y. The first coordinate is horizontal; the second is vertical.';
+  else if(p[0]===t[0])msg='Your x-coordinate is correct! Check the vertical position (y).';
+  else if(p[1]===t[1])msg='Your y-coordinate is correct! Check the horizontal position (x).';
+  else msg='Not quite. Check the direction and distance from the origin along each axis.';
+  showFeedback(msg,'retry');
+ }
+});
+$('hint').addEventListener('click',()=>{
+ hintShown=true;
+ if(mode==='plot'){
+  const t=target();showFeedback('Start at (0, 0). '+direction(t[0],'right','left')+' Then '+direction(t[1],'up','down').toLowerCase());
+ }else{
+  $('alternative').open=true;draw();
+  showFeedback('The dashed path shows the movement from the origin. '+describe(target())+' Translate that position into an ordered pair.');
+ }
+});
+$('next').addEventListener('click',()=>{
+ if(!solved)return;
+ if(index<6){index++;configure();$('activity-title').focus();}
+ else{
+  finished=true;updateProgress();$('activity-title').textContent='Round complete!';
+  $('task').textContent=mode==='plot'?'You plotted points in all four quadrants, on both axes, and at the origin. Try reading points next.':'You read points in all four quadrants, on both axes, and at the origin. Try exploring again or replay the round.';
+  $('next').hidden=true;
+  showFeedback('Nice work! You completed all seven challenges. Try another mode or restart the round.','good');
+  $('activity-title').focus();
+ }
+});
+$('reset').addEventListener('click',()=>{index=0;configure();$('activity-title').focus();});
+configure();
 })();
 </script></body></html>
