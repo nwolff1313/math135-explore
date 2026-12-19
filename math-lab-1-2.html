@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Lab 1.2 | Graph Detective</title>
+<style>
+:root{color-scheme:light;--teal:#116d70;--dark:#153d43;--orange:#a94e0c;--pale:#e9f5f3;--paper:#fff;--ink:#23383e;--muted:#52666b;--line:#d5e2e1;--control:#647b78;--grid:#7b8b89;--bg:#f5f9f8}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.5}main{max-width:1060px;margin:auto;padding:clamp(12px,3vw,30px)}header{display:flex;gap:15px;align-items:center;margin-bottom:18px}header .mark{width:55px;height:55px;background:var(--pale);color:var(--teal);border-radius:15px;display:grid;place-items:center;flex:none}h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.125rem);line-height:1.15;letter-spacing:-.035em;color:var(--dark)}h2{font-size:1.25rem;line-height:1.3;color:var(--dark)}.eyebrow{font-size:0.75rem;letter-spacing:.12em;font-weight:750;color:var(--teal);text-transform:uppercase;margin-bottom:3px}.tagline{color:var(--orange);font-size:0.875rem;font-weight:650;margin-top:5px}.intro{margin:0 0 18px;color:var(--muted);max-width:70ch}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e3eeec;padding:5px;border-radius:12px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control);border-radius:9px;background:white;color:var(--dark);font-weight:650;padding:10px 12px;min-height:44px}button:hover:not(:disabled){border-color:var(--teal);background:#f0f8f6}button:focus-visible,input:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #b45610;outline-offset:3px}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}.tabs button{font-size:clamp(.875rem,2vw,1rem);padding:8px 5px;min-width:0;overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px)}.plothead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{font-size:0.75rem;color:var(--teal);background:var(--pale);border-radius:999px;padding:4px 9px;font-weight:650}.graph{width:100%;height:auto;display:block;max-width:490px;margin:4px auto 0;touch-action:manipulation}.graph.plotting{cursor:crosshair}.legend{font-size:0.8125rem;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);justify-content:center;margin-top:3px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:5px}.dash{display:inline-block;width:18px;border-top:2px dashed #a94e0c;vertical-align:middle;margin-right:5px}.gridline{stroke:var(--grid);stroke-width:1}.axis{stroke:#344d54;stroke-width:1.8}.tick{fill:#344d54;font-size:11px;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round}.quad{fill:#344d54;font-weight:750;font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3px}.guide{stroke:#b45b18;stroke-width:2.4;stroke-dasharray:6 4;fill:none;stroke-linecap:round}.point{fill:var(--teal);stroke:white;stroke-width:2.5}.pointring{fill:none;stroke:var(--teal);stroke-width:1.2}.pointlabel{font-weight:750;fill:var(--teal);font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.small{font-size:0.8125rem;color:var(--muted)}.task{margin:10px 0 12px}.pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;background:var(--pale);border-radius:12px;padding:12px 8px;margin:10px 0;font-size:clamp(1.5625rem,4vw,2.1875rem);font-weight:750;color:var(--dark);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.xval{color:var(--teal)}.yval{color:var(--orange)}.inputrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.inputrow label{display:block;font-size:0.875rem;font-weight:700}.inputrow input{width:100%;min-height:44px;border:1px solid var(--control);border-radius:8px;padding:8px;color:var(--dark);background:white;margin-top:5px;text-align:center;font-size:1.125rem}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.primary:hover:not(:disabled){background:#09595c;color:#fff}.feedback{padding:12px;background:#f3f7f6;border:1px solid var(--line);border-radius:10px;margin-top:14px;min-height:64px;font-size:0.875rem}.feedback.good{background:#e9f5ef;border-color:#8ab9a6;color:#205d46}.feedback.retry{background:#fff6e9;border-color:#e3bc8a;color:#79400e}.movement{border-left:3px solid var(--teal);padding:3px 0 3px 12px;margin:14px 0;font-size:0.9375rem}.movement p+p{margin-top:4px}.progress{height:6px;background:#e4eeed;border-radius:8px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--teal);transition:width .2s}.progress-text{font-size:0.8125rem;font-weight:650;color:var(--muted);display:flex;justify-content:space-between;gap:8px}details{margin-top:13px;color:var(--muted);font-size:0.8125rem}summary{cursor:pointer;font-weight:650;color:var(--teal);padding:10px 0;min-height:44px}details p{margin-top:5px}.foot{margin-top:13px;display:flex;gap:8px;align-items:start;color:var(--muted);font-size:0.8125rem}.foot strong{color:var(--teal)}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}.graph{max-width:410px}.panel{padding:13px}.intro{font-size:0.875rem}.tabs{margin-bottom:10px}.layout{gap:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:360px){main{padding:8px}header .mark{display:none}}
+
+/* Accessibility refinements: WCAG contrast, focus, zoom and nonvisual controls. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.grid-border{stroke:var(--grid)}
+fieldset{border:0;margin:10px 0 0;padding:0;min-width:0}
+legend{font-size:.875rem;font-weight:700;margin-bottom:6px}
+.move-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.move-buttons button{padding:7px 3px;font-size:.875rem;white-space:normal}
+.inputrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inputrow input[aria-invalid="true"]{outline:2px solid var(--orange);outline-offset:1px}
+.input-help{margin-top:4px;font-size:.875rem;color:var(--muted)}
+#alternative{border:1px solid var(--control);border-radius:9px;padding:0 10px;margin:10px 0}
+#alternative p{padding-bottom:10px;font-size:.95rem;color:var(--ink)}
+#pair-role{font-size:.875rem;font-weight:700;color:var(--muted);margin:12px 0 -4px}
+#activity-title:focus{outline:3px solid #b45610;outline-offset:3px;border-radius:3px}
+.progress{outline:1px solid var(--control)}
+@media(max-width:360px){.move-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:1fr}.tabs button{min-height:44px}}
+@media(forced-colors:active){.gridline,.grid-border{stroke:GrayText}.axis{stroke:CanvasText}.tick,.quad,.pointlabel{fill:CanvasText;stroke:Canvas}.guide{stroke:Highlight}.point{fill:Highlight;stroke:Canvas}.pointring{stroke:CanvasText}.graph rect{fill:Canvas}.tabs button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}.feedback.good,.feedback.retry{border:2px solid CanvasText}button:focus-visible,input:focus-visible,summary:focus-visible,#activity-title:focus{outline:3px solid Highlight}}
+
+.tick{font-size:14px;font-weight:550}.gridline{stroke:#acbfbd}.curve{stroke:var(--teal);stroke-width:4;fill:none}.pin{fill:var(--orange);stroke:white;stroke-width:2}
+#marks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:48px;margin-top:6px}
+#marks button{padding:6px 9px;background:#fff6ec;color:#803b09;border-color:#b76c37}
+#none{font-size:.9rem}.tabs{grid-template-columns:repeat(3,1fr)}.tabs button[aria-pressed=true]:hover,#none[aria-pressed=true]:hover{background:#09595c}
+#result{padding:12px;background:var(--pale);border-radius:10px;margin-top:12px;font-size:.92rem}
+#eq{font: bold 1.3rem Georgia,serif;color:var(--dark);margin:5px 0 10px}
+#entry{display:flex;flex-wrap:wrap;align-items:end;gap:7px;padding-bottom:10px}#entry label{flex:1;min-width:60px}#entry input{width:100%;display:block;border:1px solid var(--control);border-radius:7px;min-height:44px;padding:6px;font-size:1rem}
+#alternative{margin-bottom:0}#task{margin:10px 0}#case{scroll-margin-top:6px}
+@media(forced-colors:active){.curve{stroke:LinkText}.pin{fill:Highlight;stroke:Canvas}}
+</style></head><body><main>
+<header><div class="mark" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="12"/><path d="M25 25L36 36" stroke-width="5" stroke-linecap="round"/><path d="M7 16H25M16 7V25" stroke-width="1.5"/><circle cx="21" cy="16" r="3" stroke="none" fill="#a94e0c"/></svg></div>
+<div><div class="eyebrow">Math 135 · Math Lab 1.2</div><h1>Graph Detective</h1><p class="tagline">Observe · Mark · Check</p></div></header>
+<p class="intro">Where does the graph meet the axes? Find every intercept, including points where the graph just touches an axis.</p>
+<div class="tabs" role="group" aria-label="Practice sets"><button>Lines</button><button>Circles</button><button>Mixed challenge</button></div>
+<div class="layout">
+<section class="panel"><div class="plothead"><h2 id="case" tabindex="-1"></h2><span class="pill">1 square = 1 unit</span></div>
+<p id="task">Tap each intercept once. Tap a marked point again to remove it.</p>
+<svg id="plot" class="graph plotting" viewBox="0 0 440 440" role="img" aria-label="Coordinate plane" aria-describedby="desc"></svg>
+<div class="legend"><span><i class="dot"></i>Graph</span><span><i class="dot" style="background:var(--orange)"></i>Marked point</span></div>
+<details id="alternative"><summary>Graph description &amp; keyboard entry</summary><p id="desc"></p>
+<form id="entry"><label>x-coordinate<input type="number" required step="1" min="-6" max="6" id="x"></label><label>y-coordinate<input type="number" required step="1" min="-6" max="6" id="y"></label><button>Add point</button></form></details>
+</section>
+<section class="panel">
+<div class="progress-text"><span id="score"></span><span id="count"></span></div>
+<div class="progress"><span id="bar"></span></div>
+<h2 style="margin-top:18px">Your intercepts</h2>
+<div id="marks" aria-live="polite"></div>
+<div class="controls" id="tools"><button id="none" aria-pressed="false">No intercepts</button><button id="clear">Clear</button></div>
+<div class="controls"><button class="primary" id="check">Check answer</button><button id="hint">Get a clue</button><button class="primary" hidden id="next"></button></div>
+<div class="feedback" id="feedback" role="status"></div>
+<div id="result" hidden><div class="eyebrow">Check the equation</div><div id="eq"></div><p id="why"></p></div>
+<details><summary>How do I read an intercept?</summary><p>Trace the horizontal axis from left to right. Each place the graph meets it is an x-intercept, written (x, 0).</p><p>Now trace the vertical axis from bottom to top. Each meeting point is a y-intercept, written (0, y).</p><p>The origin belongs to both axes. Mark it only once.</p></details>
+</section></div>
+<p class="foot">All intercepts in this lab are visible and have integer coordinates. Choose any set to practice.</p>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')];
+const fmt=n=>String(n).replace('-','−'), pair=([x,y])=>'('+fmt(x)+', '+fmt(y)+')';
+function line(a,b,c,eq,description,why){
+ return {test:(x,y)=>a*x+b*y===c,shape:b?'M-10 '+((c+10*a)/b)+' L10 '+((c-10*a)/b):'M'+c/a+' -10V10',eq,description,why}
+}
+function circle(h,k,r,why){
+ let term=(v,n)=>n?'('+v+(n>0?' − ':' + ')+Math.abs(n)+')²':v+'²';
+ return {test:(x,y)=>(x-h)**2+(y-k)**2===r*r,shape:'M'+(h-r)+' '+k+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0',eq:term('x',h)+' + '+term('y',k)+' = '+r*r,description:'Circle centered at '+pair([h,k])+' with radius '+r+'.',why}
+}
+const lines=[
+line(1,1,3,'y = −x + 3','A descending line through (−1, 4) and (4, −1).','Set y = 0 to get x = 3. Set x = 0 to get y = 3. The two 3s belong to different axes.'),
+line(2,-1,-4,'y = 2x + 4','A rising line through (−4, −4) and (1, 6).','When y = 0, solve 2x + 4 = 0 to get x = −2. At x = 0, the height is 4.'),
+line(0,1,-3,'y = −3','A horizontal line three units below the x-axis.','The height stays at −3. It can never be zero, so the line misses the x-axis.'),
+line(1,0,4,'x = 4','A vertical line four units right of the y-axis.','Every point has x = 4. The line crosses the x-axis and runs parallel to the y-axis.'),
+line(1,-2,0,'y = x/2','A rising line through (−4, −2) and (4, 2).','Setting either coordinate to zero forces the other to be zero. One point serves as both intercepts.')];
+const circles=[
+circle(0,0,4,'Set either variable to zero. The other variable squared equals 16, so both 4 and −4 work.'),
+circle(3,0,2,'At y = 0, x is two units to either side of 3. The circle never reaches x = 0.'),
+circle(-2,2,2,'The center is exactly one radius from each axis. Each touch counts as an intercept.'),
+circle(0,-3,3,'The circle touches the x-axis at the origin. That point also counts on the y-axis, along with the lowest point.'),
+circle(4,-3,2,'The center is four units from the y-axis and three from the x-axis. A radius of two reaches neither.')];
+const mixed=[
+line(1,-1,4,'y = x − 4','A rising line through (−1, −5) and (5, 1).','At y = 0, x = 4. At x = 0, y = −4. Watch the signs.'),
+circle(-3,0,3,'The origin belongs to both axes. The other intercept is six units left of it.'),
+line(1,0,-2,'x = −2','A vertical line through (−2, 5) and (−2, −5).','The line crosses the x-axis two units left of zero. It never meets the y-axis.'),
+circle(-4,4,2,'The radius is smaller than the distance from the center to either axis.'),
+line(1,1,0,'y = −x','A descending line through (−3, 3) and (4, −4).','Both axes meet this line at the same point.'),
+circle(0,4,2,'At x = 0, the equation becomes (y − 4)² = 4. Move two units up and down from 4.')];
+const sets=[lines,circles,mixed],states=sets.map(()=>({i:0,points:[],none:false,done:false})),pos=x=>220+30*x;
+let mode,s,g,answers;
+function draw(){
+ let html='<defs><clipPath id="bounds"><rect x="40" y="40" width="360" height="360"/></clipPath></defs>',labels='';
+ for(let i=-6;i<=6;i++){
+ let p=pos(i);
+ html+='<path class="'+(i?'gridline':'axis')+'" d="M40 '+p+'H400 M'+p+' 40V400"/>';
+ if(i) labels+='<text class="tick" x="'+p+'" y="239" text-anchor="middle">'+fmt(i)+'</text><text class="tick" x="210" y="'+(pos(-i)+5)+'" text-anchor="end">'+fmt(i)+'</text>';
+ }
+ html+='<path class="axis" fill="none" d="M30 220H410m-7 -5 7 5-7 5M220 410V30m-5 7 5-7 5 7"/><text class="quad" x="418" y="225">x</text><text class="quad" x="216" y="19">y</text><text class="tick" x="206" y="239">0</text>'+labels;
+ html+='<g clip-path="url(#bounds)"><path class="curve" vector-effect="non-scaling-stroke" transform="translate(220 220) scale(30 -30)" d="'+g.shape+'"/></g>';
+ for(let [x,y] of s.points)html+='<circle class="pin" cx="'+pos(x)+'" cy="'+pos(-y)+'" r="8"/>';
+ $('plot').innerHTML=html;
+}
+function say(msg,type=''){$('feedback').className='feedback '+type;$('feedback').textContent=msg}
+function update(){
+ draw();
+ $('marks').replaceChildren();
+ if(!s.points.length)$('marks').textContent=s.none?'No intercepts':'No points marked yet.';
+ s.points.forEach((p,i)=>{
+ let el=document.createElement(s.done?'strong':'button');el.textContent=pair(p)+(s.done?'':' ×');
+ if(!s.done){el.setAttribute('aria-label','Remove '+pair(p));el.onclick=()=>{toggle(p);($('marks').children[i]||$('marks').lastElementChild||$('none')).focus()}}
+ $('marks').append(el)
+ });
+ $('none').setAttribute('aria-pressed',s.none);
+ let n=sets[mode].length,total=s.i+Number(s.done);
+ $('score').textContent=tabs[mode].textContent;
+ $('count').textContent=total+' of '+n+' solved';
+ $('bar').style.width=100*total/n+'%';
+ for(let id of ['entry','tools','check','hint'])$(id).hidden=s.done;
+ $('next').hidden=$('result').hidden=!s.done;
+ $('next').textContent=total<n?'Next case':mode===2?'Play again':'Try '+tabs[mode+1].textContent;
+ $('task').textContent=s.done?'Case solved. Review the marked points and equation.':'Tap each intercept once. Tap a marked point again to remove it.';
+ $('plot').classList.toggle('plotting',!s.done);
+ if(s.done){
+ let list=i=>answers.filter(p=>!p[i]).map(pair).join(', ')||'none';
+ say((total===n?'Set complete! ':'Correct! ')+'x-intercepts: '+list(1)+'.  y-intercepts: '+list(0)+'.','good');
+ $('eq').textContent=g.eq;$('why').textContent=g.why
+ }else say('Mark every intercept on both axes, or choose “No intercepts.”')
+}
+function load(m){
+ mode=m;s=states[m];g=sets[m][s.i];tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===m));
+ $('case').textContent='Case '+(s.i+1)+' · '+(g.shape.includes('a')?'Circle':'Line');
+ $('desc').textContent=g.description+' Each axis runs from −6 to 6 in steps of one.';
+ $('entry').reset();answers=[];
+ for(let i=-6;i<=6;i++){if(g.test(i,0))answers.push([i,0]);if(i&&g.test(0,i))answers.push([0,i])}
+ update()
+}
+function toggle(p){
+ if(s.done)return;
+ let i=s.points.findIndex(q=>pair(p)===pair(q));
+ if(i>=0)s.points.splice(i,1);else s.points.push(p);
+ s.none=false;update()
+}
+$('plot').onclick=e=>{
+ let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plot').getScreenCTM().inverse());
+ let x=Math.round((p.x-220)/30),y=Math.round((220-p.y)/30);
+ if(Math.max(Math.abs(x),Math.abs(y))<=6)toggle([x,y])
+};
+$('entry').onsubmit=e=>{e.preventDefault();let p=[+$('x').value,+$('y').value];if(s.points.some(q=>pair(q)===pair(p)))return say('Already marked. Choose a different point.');toggle(p);$('entry').reset();$('x').focus()};
+$('clear').onclick=()=>{s.points=[];s.none=false;update()};
+$('none').onclick=()=>{s.none=!s.none;s.points=[];update()};
+$('hint').onclick=()=>say(g.shape.includes('a')?'Trace each axis across the circle. Look closely at its top, bottom, left and right edges. A single touch counts.':'Follow the line in both directions. Is it parallel to an axis? Does it pass through the origin?');
+$('check').onclick=()=>{
+ if(!s.none&&!s.points.length)return say('Mark a point or choose “No intercepts” first.','retry');
+ for(let p of s.points){
+ if(p[0]&&p[1])return say(pair(p)+(g.test(...p)?' is on the graph, but it':'')+' is off both axes. An intercept needs at least one zero coordinate.','retry');
+ if(!g.test(...p))return say(pair(p)+' is on an axis. Look again for the spot where the teal graph meets that axis.','retry')
+ }
+ if(s.points.length<answers.length){
+ let p=answers.find(a=>!s.points.some(b=>pair(a)===pair(b)));
+ return say((s.none?'The graph does meet an axis. ':'Keep your points. ' )+'Look again along the '+(p[1]?'y':'x')+'-axis. Check both sides of zero and the origin.','retry')
+ }
+ s.done=true;update();$('next').focus()
+};
+$('next').onclick=()=>{
+ if(s.i+1<sets[mode].length){s.i++;s.points=[];s.done=s.none=false;load(mode)}
+ else if(mode===2){states.forEach(t=>Object.assign(t,{i:0,points:[],done:false,none:false}));load(0)}
+ else load(mode+1);
+ $('case').focus();$('case').scrollIntoView({block:'nearest'})
+};
+tabs.forEach((b,i)=>b.onclick=()=>load(i));load(0)
+</script></body></html>
