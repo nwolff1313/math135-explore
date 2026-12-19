@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Lab 1.3 | The Line Lab</title>
+<style>
+:root{color-scheme:light;--teal:#116d70;--dark:#153d43;--orange:#a94e0c;--pale:#e9f5f3;--paper:#fff;--ink:#23383e;--muted:#52666b;--line:#d5e2e1;--control:#647b78;--grid:#7b8b89;--bg:#f5f9f8}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.5}main{max-width:1060px;margin:auto;padding:clamp(12px,3vw,30px)}header{display:flex;gap:15px;align-items:center;margin-bottom:18px}header .mark{width:55px;height:55px;background:var(--pale);color:var(--teal);border-radius:15px;display:grid;place-items:center;flex:none}h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.125rem);line-height:1.15;letter-spacing:-.035em;color:var(--dark)}h2{font-size:1.25rem;line-height:1.3;color:var(--dark)}.eyebrow{font-size:0.75rem;letter-spacing:.12em;font-weight:750;color:var(--teal);text-transform:uppercase;margin-bottom:3px}.tagline{color:var(--orange);font-size:0.875rem;font-weight:650;margin-top:5px}.intro{margin:0 0 18px;color:var(--muted);max-width:70ch}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e3eeec;padding:5px;border-radius:12px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control);border-radius:9px;background:white;color:var(--dark);font-weight:650;padding:10px 12px;min-height:44px}button:hover:not(:disabled){border-color:var(--teal);background:#f0f8f6}button:focus-visible,input:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #b45610;outline-offset:3px}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}.tabs button{font-size:clamp(.875rem,2vw,1rem);padding:8px 5px;min-width:0;overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px)}.plothead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{font-size:0.75rem;color:var(--teal);background:var(--pale);border-radius:999px;padding:4px 9px;font-weight:650}.graph{width:100%;height:auto;display:block;max-width:490px;margin:4px auto 0;touch-action:manipulation}.graph.plotting{cursor:crosshair}.legend{font-size:0.8125rem;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);justify-content:center;margin-top:3px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:5px}.dash{display:inline-block;width:18px;border-top:2px dashed #a94e0c;vertical-align:middle;margin-right:5px}.gridline{stroke:var(--grid);stroke-width:1}.axis{stroke:#344d54;stroke-width:1.8}.tick{fill:#344d54;font-size:11px;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round}.quad{fill:#344d54;font-weight:750;font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:3px}.guide{stroke:#b45b18;stroke-width:2.4;stroke-dasharray:6 4;fill:none;stroke-linecap:round}.point{fill:var(--teal);stroke:white;stroke-width:2.5}.pointring{fill:none;stroke:var(--teal);stroke-width:1.2}.pointlabel{font-weight:750;fill:var(--teal);font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.small{font-size:0.8125rem;color:var(--muted)}.task{margin:10px 0 12px}.pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;background:var(--pale);border-radius:12px;padding:12px 8px;margin:10px 0;font-size:clamp(1.5625rem,4vw,2.1875rem);font-weight:750;color:var(--dark);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.xval{color:var(--teal)}.yval{color:var(--orange)}.inputrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.inputrow label{display:block;font-size:0.875rem;font-weight:700}.inputrow input{width:100%;min-height:44px;border:1px solid var(--control);border-radius:8px;padding:8px;color:var(--dark);background:white;margin-top:5px;text-align:center;font-size:1.125rem}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.primary:hover:not(:disabled){background:#09595c;color:#fff}.feedback{padding:12px;background:#f3f7f6;border:1px solid var(--line);border-radius:10px;margin-top:14px;min-height:64px;font-size:0.875rem}.feedback.good{background:#e9f5ef;border-color:#8ab9a6;color:#205d46}.feedback.retry{background:#fff6e9;border-color:#e3bc8a;color:#79400e}.movement{border-left:3px solid var(--teal);padding:3px 0 3px 12px;margin:14px 0;font-size:0.9375rem}.movement p+p{margin-top:4px}.progress{height:6px;background:#e4eeed;border-radius:8px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--teal);transition:width .2s}.progress-text{font-size:0.8125rem;font-weight:650;color:var(--muted);display:flex;justify-content:space-between;gap:8px}details{margin-top:13px;color:var(--muted);font-size:0.8125rem}summary{cursor:pointer;font-weight:650;color:var(--teal);padding:10px 0;min-height:44px}details p{margin-top:5px}.foot{margin-top:13px;display:flex;gap:8px;align-items:start;color:var(--muted);font-size:0.8125rem}.foot strong{color:var(--teal)}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}.graph{max-width:410px}.panel{padding:13px}.intro{font-size:0.875rem}.tabs{margin-bottom:10px}.layout{gap:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:360px){main{padding:8px}header .mark{display:none}}
+
+/* Accessibility refinements: WCAG contrast, focus, zoom and nonvisual controls. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.grid-border{stroke:var(--grid)}
+fieldset{border:0;margin:10px 0 0;padding:0;min-width:0}
+legend{font-size:.875rem;font-weight:700;margin-bottom:6px}
+.move-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.move-buttons button{padding:7px 3px;font-size:.875rem;white-space:normal}
+.inputrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inputrow input[aria-invalid="true"]{outline:2px solid var(--orange);outline-offset:1px}
+.input-help{margin-top:4px;font-size:.875rem;color:var(--muted)}
+#alternative{border:1px solid var(--control);border-radius:9px;padding:0 10px;margin:10px 0}
+#alternative p{padding-bottom:10px;font-size:.95rem;color:var(--ink)}
+#pair-role{font-size:.875rem;font-weight:700;color:var(--muted);margin:12px 0 -4px}
+#activity-title:focus{outline:3px solid #b45610;outline-offset:3px;border-radius:3px}
+.progress{outline:1px solid var(--control)}
+@media(max-width:360px){.move-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:1fr}.tabs button{min-height:44px}}
+@media(forced-colors:active){.gridline,.grid-border{stroke:GrayText}.axis{stroke:CanvasText}.tick,.quad,.pointlabel{fill:CanvasText;stroke:Canvas}.guide{stroke:Highlight}.point{fill:Highlight;stroke:Canvas}.pointring{stroke:CanvasText}.graph rect{fill:Canvas}.tabs button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}.feedback.good,.feedback.retry{border:2px solid CanvasText}button:focus-visible,input:focus-visible,summary:focus-visible,#activity-title:focus{outline:3px solid Highlight}}
+
+.tabs{grid-template-columns:repeat(3,1fr)}.tabs button[aria-pressed=true]:hover{background:#09595c}
+.gridline{stroke:#819391}.tick{font-size:14px;font-weight:600}.curve,.target,.right{fill:none;stroke:var(--teal);stroke-width:4}.target{stroke:var(--orange);stroke-dasharray:10 6;stroke-width:5}.right{stroke:#162f38;stroke-width:3}
+.handle{cursor:grab;touch-action:none}.handle:active{cursor:grabbing}
+.label{font-weight:bold;font-size:16px;fill:var(--dark);paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0}
+.row label{font-size:.88rem;font-weight:650;flex:1;min-width:0}
+input[type=number]{font:inherit;width:100%;display:block;border:1px solid var(--control);border-radius:8px;padding:7px;min-height:44px;margin-top:3px}
+input[type=range]{display:block;width:100%;accent-color:var(--teal);height:36px;margin:0}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--teal);vertical-align:middle}
+input:disabled{opacity:.6}
+#formula,.math{font-family:Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--dark);overflow-wrap:anywhere}
+#formula{display:block;background:var(--pale);padding:12px;text-align:center;border-radius:10px;margin:12px 0}
+#formula small{display:block;font:600 .88rem system-ui;color:var(--teal);margin-bottom:5px}
+#forms{font-size:.91rem}#forms summary{font-size:1rem}#forms p{margin:9px 0}.math{display:block;font-size:1.15rem}
+#instructions{margin:8px 0 12px}.controls button{font-size:.91rem}
+#guide{font-size:.91rem;padding:12px;border-radius:10px;background:var(--pale);margin-top:12px}
+#guide button{margin-top:8px;font-size:.87rem}#guide p{margin-top:4px}
+#desc{font-size:.94rem}#stage{scroll-margin:8px}.feedback{min-height:0}
+@media(max-width:720px){header{margin-bottom:10px}.graph{max-width:350px}.panel{padding:10px}.tabs{gap:4px}.tabs button{padding:6px 1px}}
+@media(forced-colors:active){.curve,.right{stroke:CanvasText}.target{stroke:LinkText}.label{fill:CanvasText;stroke:Canvas}.handle circle{fill:Highlight;stroke:CanvasText}}
+</style></head><body><main>
+<header><div class="mark" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 29H31V10" stroke="#a94e0c" stroke-dasharray="4 3"/><path d="M3 33L37 5"/><circle cx="8" cy="29" r="3" fill="currentColor"/><circle cx="31" cy="10" r="3" fill="currentColor"/></svg></div>
+<div><div class="eyebrow">Math 135 · Math Lab 1.3</div><h1>The Line Lab</h1><p class="tagline">Explore · Match · Challenge</p></div></header>
+<div class="tabs" role="group" aria-label="Activities"><button>Explore</button><button>Match</button><button>Challenge</button></div>
+<div class="layout"><section class="panel">
+<div class="plothead"><h2 id="stage" tabindex="-1"></h2><span class="pill">1 square = 1 unit</span></div>
+<p id="instructions" aria-live="polite"></p>
+<svg id="plot" class="graph" viewBox="0 0 440 440" role="img" aria-label="Coordinate plane" aria-describedby="desc"><g id="grid"></g><g id="drawing"></g></svg>
+<div class="legend"><span><i class="dot"></i>Your line</span><span><i class="dash"></i><span id="key"></span></span></div>
+<details><summary>Graph description</summary><p id="desc"></p></details>
+</section>
+<section class="panel">
+<div id="explore"><h2>Move the points</h2>
+<p class="small">Drag A or B, or enter integers from −5 to 5 below.</p>
+<div class="row"><strong>A</strong><label>x₁<input aria-label="x₁, point A x-coordinate" type="number" id="ax" min="-5" max="5" value="-3"></label><label>y₁<input aria-label="y₁, point A y-coordinate" type="number" id="ay" min="-5" max="5" value="-2"></label></div>
+<div class="row"><strong>B</strong><label>x₂<input aria-label="x₂, point B x-coordinate" type="number" id="bx" min="-5" max="5" value="1"></label><label>y₂<input aria-label="y₂, point B y-coordinate" type="number" id="by" min="-5" max="5" value="1"></label></div>
+<div class="controls"><button id="swap">Swap A and B</button><button id="reset">Reset points</button></div>
+</div>
+<div id="practice" hidden>
+<div class="progress-text"><span id="progress" aria-live="polite"></span><span id="solved"></span></div><div class="progress"><span id="bar"></span></div>
+<h2 style="margin:14px 0 8px">Adjust your line</h2>
+<label><input type="checkbox" id="vertical"> Vertical line</label>
+<p style="margin-top:12px"><label for="slope">Slope (m)</label> <strong class="xval" id="mv"></strong></p>
+<input type="range" min="0" step="1" id="slope">
+<p><label for="offset" id="offsetLabel"></label> <strong class="xval" id="bv"></strong></p>
+<input type="range" min="-5" max="5" step="1" id="offset">
+</div>
+<div id="formula" aria-live="polite" aria-atomic="true"></div>
+<div id="learn">
+<details id="forms"><summary>One Line, Different Forms</summary><div id="equations"></div></details>
+<div id="guide"><strong id="prompt"></strong><p id="question"></p><p id="observation"></p><button id="another">Next idea</button></div>
+</div>
+<div id="actions" hidden><div class="controls"><button class="primary" id="check">Check my line</button><button id="hint">Get a clue</button><button class="primary" hidden id="next">Next</button></div>
+<div class="feedback" id="message" role="status"></div></div>
+</section></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')],ids=['ax','ay','bx','by'];
+const num=n=>String(n).replace('-','−'),pair=([x,y])=>'('+num(x)+', '+num(y)+')';
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function frac(a,b=1){
+ if(!b)return 'undefined';
+ let d=gcd(a,b)*Math.sign(b);return num(a/d)+(b/d===1?'':'/'+(b/d))
+}
+const shift=(v,t)=>v+(t>0?' − '+t:t<0?' + '+(-t):'');
+function term(a,b,v){return !a?'':(a===b?'':a===-b?'−':(a%b?'('+frac(a,b)+')':frac(a,b)))+v}
+function sum(a,b,c){return !a?frac(c,b):term(a,b,'x')+(!c?'':(c/b>0?' + ':' − ')+frac(Math.abs(c),Math.abs(b)))}
+function forms([x,y],[u,v]){
+ let r=v-y,t=u-x;
+ if(!r&&!t)return '<p>Two identical points do not determine a unique line. Move either point.</p>';
+ let d=gcd(r,t)*(r<0||(!r&&t>0)?-1:1),a=r/d,b=-t/d,c=a*x+b*y;
+ let standard=term(a,1,'x')+(a&&b?(b<0?' − ':' + '):'')+term(Math.abs(b),1,'y')+' = '+num(c);
+ let slope=t?'y = '+sum(r,t,y*t-r*x):'Unavailable because x is constant.';
+ let ps=t?shift('y',y)+' = '+(r?term(r,t,x?'('+shift('x',x)+')':'x'):'0'):'Unavailable because the slope is undefined.';
+ return ['Slope-intercept','Point-slope using A','Standard'].map((name,i)=>'<p>'+name+'<span class="math">'+[slope,ps,standard][i]+'</span></p>').join('')+'<p>'+(t?'Each equation describes the same set of points.':'Standard form still works for a vertical line.')+'</p>'
+}
+const center=220,scale=30,X=x=>center+scale*x,Y=y=>center-scale*y;
+function path(d,cls){return '<path class="'+cls+'" d="'+d+'"/>'}
+function label(x,y,msg,cls='label'){
+ if(cls==='measure'){
+ x=Math.max(43,Math.min(397,x));
+ return '<rect x="'+(x-40)+'" y="'+(y-16)+'" width="80" height="22" rx="6" fill="#fff2e3" stroke="#a94e0c"/><text fill="#803b09" font-weight="650" font-size="14" text-anchor="middle" x="'+x+'" y="'+y+'">'+msg+'</text>'
+ }
+ return '<text class="'+cls+'" text-anchor="middle" x="'+x+'" y="'+y+'">'+msg+'</text>'}
+let grid='<defs><clipPath id="box"><rect x="40" y="40" width="360" height="360"/></clipPath></defs>';
+for(let i=-6;i<=6;i++)if(i)grid+=path('M40 '+Y(i)+'H400 M'+X(i)+' 40V400','gridline');
+grid+=path('M30 220H410m-7 -5 7 5-7 5M220 410V30m-5 7 5-7 5 7','axis');
+for(let i=-6;i<=6;i++)if(i)grid+=label(X(i),239,num(i),'tick')+label(205,Y(i)+5,num(i),'tick');
+$('grid').innerHTML=grid+label(423,225,'x')+label(220,20,'y')+label(208,239,'0','tick');
+function line([x,y],dx,dy,cls='curve'){
+ return '<g clip-path="url(#box)">'+path('M'+X(x-15*dx)+' '+Y(y-15*dy)+'L'+X(x+15*dx)+' '+Y(y+15*dy),cls)+'</g>'
+}
+let mode=0,A=[-3,-2],B=[1,1],idea=0;
+const prompts=[
+['Swap A and B. What changes? What stays the same?','Both differences change sign, so their ratio stays the same.'],
+['Make the slope negative. Which way does the line go as you read left to right?','It falls from left to right. Rise and run have opposite signs.'],
+['Make a horizontal line. Which coordinate is the same at both points?','Equal y-coordinates give zero rise. The slope is 0.'],
+['Make a vertical line. Why can’t you divide rise by run?','Equal x-coordinates give zero run. Division by zero is undefined.'],
+['Keep A fixed and move B horizontally toward A. What happens before the line becomes vertical?','With a nonzero rise, a smaller absolute run gives a steeper line.']];
+let swapped=false;
+function explore(){
+ const [x,y]=A,[u,v]=B,t=u-x,r=v-y,same=!r&&!t;
+ let art=same?'':line(A,t,r);
+ if(t&&r){
+ art+=path('M'+X(x)+' '+Y(y)+'H'+X(u)+'V'+Y(v),'guide');
+ if(Math.abs(t)>=3)art+=label(X((x+u)/2),Y(y)+(r>0?24:-14),'run '+num(t),'measure');
+ if(Math.abs(r)>=2&&Math.abs(u)<=4)art+=label(X(u)+(t>0?46:-46),Y((y+v)/2)+5,'rise '+num(r),'measure')
+ }
+ for(let [p,name,sign] of [[A,'A',-1],[B,'B',1]]){
+ let [a,b]=p;
+ art+='<g class="handle" data-id="'+name+'"><circle cx="'+X(a)+'" cy="'+Y(b)+'" r="15" fill="transparent"/><circle cx="'+X(a)+'" cy="'+Y(b)+'" r="8" class="point"/></g>'+label(X(a)+sign*16,Y(b)-12,name)
+ }
+ $('drawing').innerHTML=art;
+ const info=same?'Move one point to define a line.':!t?'Vertical · slope undefined':!r?'Horizontal · slope 0':r/t>0?'Positive slope':'Negative slope';
+ $('desc').textContent='A '+pair(A)+' and B '+pair(B)+'. '+info+' Rise '+num(r)+', run '+num(t)+'.';
+ $('formula').innerHTML='<small>Rise '+num(r)+' &nbsp;·&nbsp; Run '+num(t)+'</small>'+(same?info:'m = '+(r<0?'('+num(r)+')':r)+' ÷ '+(t<0?'('+num(t)+')':t)+' = '+frac(r,t)+(r&&t?'':'<small>'+(t?'Horizontal line':'Vertical line')+'</small>'));
+ $('equations').innerHTML=forms(A,B);
+ $('prompt').textContent='Try it · '+(idea+1)+' of 5';
+ $('question').textContent=prompts[idea][0];
+ $('observation').textContent=!same&&[swapped&&t!==0,r*t<0,!r,!t,r&&t][idea]?prompts[idea][1]:'';
+ $('another').textContent=idea===4?'Start ideas over':'Next idea'
+}
+function sync(){ids.forEach((id,i)=>$(id).value=[...A,...B][i]);explore()}
+ids.forEach((id,i)=>{
+ let el=$(id);
+ el.oninput=()=>{if(el.value!==''&&el.validity.valid){(i<2?A:B)[i%2]=+el.value;swapped=false;explore()}else $('formula').textContent='Enter an integer from −5 to 5.'};
+ el.onblur=()=>{if(el.value===''||!el.validity.valid)sync()}
+});
+$('swap').onclick=()=>{[A,B]=[B,A];swapped=true;sync()};
+$('reset').onclick=()=>{A=[-3,-2];B=[1,1];swapped=false;sync()};
+$('another').onclick=()=>{idea=(idea+1)%5;swapped=false;explore()};
+let drag=null;
+$('plot').onpointerdown=e=>{
+ const h=e.target.closest('.handle');if(!h||mode)return;
+ drag=h.dataset.id==='A'?A:B;$('plot').setPointerCapture(e.pointerId);e.preventDefault()
+};
+$('plot').onpointermove=e=>{
+ if(!drag||mode)return;
+ let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plot').getScreenCTM().inverse());
+ const snap=a=>Math.max(-5,Math.min(5,Math.round(a)));
+ let x=snap((p.x-220)/30),y=snap((220-p.y)/30);
+ if(x!==drag[0]||y!==drag[1]){drag[0]=x;drag[1]=y;swapped=false;sync()}
+};
+$('plot').onlostpointercapture=$('plot').onpointerup=$('plot').onpointercancel=()=>drag=null;
+// Each target uses [rise, run, intercept, relationship]. Vertical lines use the x-intercept.
+const slopes=[[-3,1],[-2,1],[-3,2],[-1,1],[-2,3],[-1,2],[-1,3],[0,1],[1,3],[1,2],[2,3],[1,1],[3,2],[2,1],[3,1]];
+const sets=[[],[[1,1,2],[-1,2,1],[2,1,-3],[0,1,-2],[1,0,3],[2,3,-1]],
+[[1,2,2,'parallel'],[2,1,1,'perpendicular'],[-3,2,-1,'parallel'],[-2,3,-2,'perpendicular'],[0,1,2,'perpendicular'],[1,0,-2,'parallel'],[1,0,3,'perpendicular']]];
+function initial(i=0){return {i,m:7,b:0,vertical:false,won:false}}
+let states=[null,initial(),initial()],s,goal;
+$('slope').max=slopes.length-1;
+function eq([r,t,b]){return t?'y = '+sum(r,t,b*t):'x = '+num(b)}
+function anchor([r,t,b]){return t?[0,b]:[b,0]}
+function renderLine(l,cls){return line(anchor(l),l[1],l[0],cls)}
+function current(){return [...(s.vertical?[1,0]:slopes[s.m]),s.b]}
+function describe(l){
+ const [r,t]=l,[x,y]=anchor(l);
+ return 'through '+pair([x-t,y-r])+' and '+pair([x+t,y+r])
+}
+function note(msg,cls=''){$('message').className='feedback '+cls;$('message').textContent=msg}
+function marker(l){
+ const [a,b]=anchor(l),[c,d]=anchor(goal),[r,t]=l,[u,v]=goal;
+ if(goal[3]==='parallel'){
+ return [[a,b,r,t],[c,d,u,v]].map(([x,y,j,k])=>{
+ let angle=-Math.atan2(j,k)*180/Math.PI;
+ return '<g transform="translate('+X(x)+' '+Y(y)+') rotate('+angle+')">'+path('M-7 -7L2 0L-7 7M1 -7L10 0L1 7','right')+'</g>'
+ }).join('')
+ }
+ if(goal[3]!=='perpendicular')return '';
+ let z=((c-a)*u-(d-b)*v)/(t*u-r*v),x=X(a+t*z),y=Y(b+r*z);
+ const unit=(i,j)=>{let f=16/Math.hypot(i,j)*((220-x)*i+(y-220)*j<0?-1:1);return [i*f,-j*f]};
+ let [p,q]=unit(t,r),[h,k]=unit(v,u);
+ return path('M'+(x+p)+' '+(y+q)+'l'+h+' '+k+'l'+(-p)+' '+(-q),'right')
+}
+function practice(){
+ const l=current(),[r,t,b]=l,rel=goal[3],total=sets[mode].length,n=s.i+Number(s.won);
+ $('stage').textContent=mode===1?'Match the dashed line':rel==='parallel'?'Make parallel lines':'Make perpendicular lines';
+ $('instructions').textContent=mode===1?'Adjust the solid line until it covers the dashed line exactly.':'Adjust the solid line so it is '+rel+' to the dashed line.'+(rel==='parallel'?' Keep the lines distinct.':'');
+ $('key').textContent=mode===1?'Mystery line':'Reference line';
+ $('progress').textContent='Round '+(s.i+1)+' of '+total;$('solved').textContent=n+' solved';
+ $('bar').style.width=100*n/total+'%';
+ $('vertical').checked=s.vertical;$('slope').value=s.m;$('offset').value=b;
+ $('mv').textContent=frac(r,t);$('bv').textContent=num(b);
+ $('offsetLabel').textContent=t?'y-intercept (b)':'Horizontal position (x)';
+ $('slope').setAttribute('aria-valuetext',frac(r,t).replace('−','negative ').replace('/',' over '));
+ $('slope').disabled=!t||s.won;$('offset').disabled=$('vertical').disabled=s.won;
+ $('formula').innerHTML='<small>Your equation</small>'+eq(l);
+ $('drawing').innerHTML=renderLine(l,'curve')+renderLine(goal,'target')+(s.won?marker(l):'');
+ $('desc').textContent='Dashed line '+describe(goal)+'. Solid line '+describe(l)+'. '+(s.won?'Solved.':'');
+ $('next').hidden=!s.won;$('hint').hidden=$('check').hidden=s.won;
+ $('next').textContent=n===total?(mode===1?'Try Challenge':'Play Challenge again'):'Next round';
+ if(s.won){
+ let msg=mode===1?'Exact match! '+(!t?'A vertical line has constant x and undefined slope.':!r?'A horizontal line has zero slope.':'Both the slope and y-intercept match.'):
+ rel==='parallel'?(!t?'Both lines are vertical with different x-values.':'Equal slopes and different y-intercepts make these lines parallel.'):
+ !t||!goal[1]?'A horizontal line and a vertical line meet at a right angle.':'The slopes are negative reciprocals. ('+frac(goal[0],goal[1])+') × ('+frac(r,t)+') = −1.';
+ note((n===total?'Set complete! ':'')+msg+' Dashed line: '+eq(goal)+'.','good')
+ }else note(mode===1?'Try changing just one slider. What stays the same?':'Look at the direction of each line. Use the graph description for two points on each line.')
+}
+function load(m){
+ mode=m;tabs.forEach((el,i)=>el.setAttribute('aria-pressed',i===m));
+ for(let id of ['explore','learn'])$(id).hidden=!!m;
+ for(let id of ['practice','actions'])$(id).hidden=!m;
+ if(!m){
+ $('stage').textContent='Rise and run';$('instructions').textContent='Move from A to B. Count horizontally for run and vertically for rise.';$('key').textContent='Run and rise';sync()
+ }else{s=states[m];goal=sets[m][s.i];practice()}
+}
+for(let id of ['slope','offset','vertical'])$(id).oninput=()=>{
+ s.m=+$('slope').value;s.b=+$('offset').value;s.vertical=$('vertical').checked;practice()
+};
+$('check').onclick=()=>{
+ let [r,t,b]=current(),[u,v,c,rel]=goal,same=r*v===t*u;
+ if(rel==='perpendicular'){
+ if(r*u+t*v!==0)return note(same?'The lines have the same direction. Try a quarter turn.':'Look for a 90° angle. Changing the intercept alone won’t change the angle.','retry')
+ }else{
+ if(!same)return note(!v?'The dashed line is vertical. Which control changes the line to x = a constant?':!t?'Your line is vertical. The dashed line has a defined slope.':'Compare the rise over the same run on both lines. Adjust the slope first.','retry');
+ if(!rel&&b!==c)return note('The direction matches! Adjust only the '+(t?'y-intercept.':'x-value.'),'retry');
+ if(rel&&b===c)return note('The lines coincide. Keep the direction and slide your line away from the dashed one.','retry')
+ }
+ s.won=true;practice();$('next').focus()
+};
+$('hint').onclick=()=>note(goal[3]==='perpendicular'?
+ (!goal[0]||!goal[1]?'Pair a horizontal line with a vertical one.':'Find the dashed slope. Flip the fraction and change its sign.'):
+ goal[3]==='parallel'?'Use the same slope and a different intercept. Two distinct vertical lines are also parallel.':
+ !goal[1]?'Every point has the same x-coordinate. Select Vertical line.':'Read the height at x = 0 for b. Then count rise and run between two grid points.');
+$('next').onclick=()=>{
+ if(s.i+1<sets[mode].length){states[mode]=initial(s.i+1);load(mode)}
+ else if(mode===1)load(2);
+ else{states[2]=initial();load(2)}
+ $('stage').focus();$('stage').scrollIntoView({block:'nearest'})
+};
+tabs.forEach((el,i)=>el.onclick=()=>load(i));load(0)
+</script></body></html>
